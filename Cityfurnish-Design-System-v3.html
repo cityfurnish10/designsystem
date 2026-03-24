@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cityfurnish Design System v3.0 — March 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   CITYFURNISH DESIGN SYSTEM v3.0
+   Built from: Founder Brand Design System PDF (Mar 2026)
+               Brand Voice Comparison Analysis (Feb 2026)
+               Figma Audit: Website + App + Design System Files
+   ============================================ */
+
+:root {
+  /* === BRAND COLORS === */
+  --cf-purple: #7B61A1;
+  --cf-purple-hover: #6A5290;
+  --cf-purple-dark: #5A4380;
+  --cf-purple-wash: #F3EEFF;
+  --cf-purple-light: #E8DEFF;
+
+  /* === CTA / ACTION === */
+  --cf-cta: #FF6B35;
+  --cf-cta-hover: #E85A28;
+  --cf-cta-dark: #D14E1F;
+  --cf-cta-wash: #FFF0EB;
+
+  /* === NEUTRALS (Cool-leaning) === */
+  --cf-charcoal: #1E1E2E;
+  --cf-grey-900: #2C2C3A;
+  --cf-grey-800: #3D3D4E;
+  --cf-grey-700: #55556A;
+  --cf-grey-600: #6E6E85;
+  --cf-grey-500: #8A8AA0;
+  --cf-grey-400: #A8A8BC;
+  --cf-grey-300: #C5C5D3;
+  --cf-grey-200: #DDDDE6;
+  --cf-grey-100: #EEEFF3;
+  --cf-grey-50: #F5F5F9;
+  --cf-white: #FFFFFF;
+
+  /* === SEMANTIC === */
+  --cf-success: #2E7D32;
+  --cf-success-bg: #E8F5E9;
+  --cf-error: #C62828;
+  --cf-error-bg: #FFEBEE;
+  --cf-warning: #F57C00;
+  --cf-warning-bg: #FFF3E0;
+  --cf-info: #1565C0;
+  --cf-info-bg: #E3F2FD;
+
+  /* === SPACING SCALE (4px base) === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* === RADIUS === */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* === SHADOWS === */
+  --shadow-xs: 0 1px 2px rgba(30,30,46,0.04);
+  --shadow-sm: 0 1px 3px rgba(30,30,46,0.06), 0 1px 2px rgba(30,30,46,0.04);
+  --shadow-md: 0 4px 6px rgba(30,30,46,0.06), 0 2px 4px rgba(30,30,46,0.04);
+  --shadow-lg: 0 10px 15px rgba(30,30,46,0.06), 0 4px 6px rgba(30,30,46,0.04);
+  --shadow-xl: 0 20px 25px rgba(30,30,46,0.08), 0 10px 10px rgba(30,30,46,0.04);
+
+  /* === MOTION === */
+  --motion-instant: 100ms;
+  --motion-fast: 200ms;
+  --motion-normal: 300ms;
+  --motion-slow: 500ms;
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /* === TYPOGRAPHY === */
+  --font-primary: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-primary);
+  background: var(--cf-grey-50);
+  color: var(--cf-charcoal);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === NAV === */
+.ds-nav {
+  position: fixed; top: 0; left: 0; width: 260px; height: 100vh;
+  background: var(--cf-charcoal);
+  color: var(--cf-grey-300);
+  overflow-y: auto; z-index: 100;
+  padding: var(--space-6) 0;
+}
+.ds-nav-logo {
+  padding: 0 var(--space-6) var(--space-6);
+  border-bottom: 1px solid var(--cf-grey-800);
+  margin-bottom: var(--space-4);
+}
+.ds-nav-logo h1 {
+  font-size: 18px; font-weight: 700; color: var(--cf-white);
+  letter-spacing: -0.3px;
+}
+.ds-nav-logo span {
+  font-size: 11px; color: var(--cf-grey-500);
+  display: block; margin-top: 2px;
+}
+.ds-nav a {
+  display: block; padding: 8px 24px;
+  color: var(--cf-grey-400); text-decoration: none;
+  font-size: 13px; font-weight: 500;
+  transition: all var(--motion-fast) var(--ease-default);
+}
+.ds-nav a:hover { color: var(--cf-white); background: rgba(255,255,255,0.05); }
+.ds-nav a.active { color: var(--cf-cta); border-left: 3px solid var(--cf-cta); padding-left: 21px; }
+.ds-nav .nav-section {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1.2px; color: var(--cf-grey-600);
+  padding: var(--space-4) var(--space-6) var(--space-2);
+}
+
+/* === MAIN === */
+.ds-main {
+  margin-left: 260px;
+  padding: var(--space-10) var(--space-12);
+  max-width: 1100px;
+}
+
+/* === SECTIONS === */
+.ds-section {
+  margin-bottom: var(--space-16);
+  scroll-margin-top: var(--space-8);
+}
+.ds-section-header {
+  margin-bottom: var(--space-8);
+}
+.ds-section-header h2 {
+  font-size: 32px; font-weight: 800; letter-spacing: -0.8px;
+  color: var(--cf-charcoal);
+  margin-bottom: var(--space-2);
+}
+.ds-section-header p {
+  font-size: 16px; color: var(--cf-grey-600);
+  max-width: 640px; line-height: 1.7;
+}
+
+/* === CARDS === */
+.ds-card {
+  background: var(--cf-white);
+  border: 1px solid var(--cf-grey-200);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+.ds-card h3 {
+  font-size: 16px; font-weight: 700; margin-bottom: var(--space-3);
+  color: var(--cf-charcoal);
+}
+.ds-card h4 {
+  font-size: 13px; font-weight: 600; margin-bottom: var(--space-2);
+  color: var(--cf-grey-700); text-transform: uppercase; letter-spacing: 0.5px;
+}
+.ds-card p { font-size: 14px; color: var(--cf-grey-600); line-height: 1.6; }
+
+/* === COLOR SWATCHES === */
+.color-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-4);
+}
+.color-swatch {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--cf-grey-200);
+  transition: transform var(--motion-fast) var(--ease-default);
+}
+.color-swatch:hover { transform: translateY(-2px); }
+.color-swatch .swatch-fill {
+  height: 80px; width: 100%;
+  position: relative;
+}
+.color-swatch .swatch-fill .contrast-badge {
+  position: absolute; bottom: 6px; right: 6px;
+  background: rgba(0,0,0,0.5); color: white;
+  font-size: 10px; padding: 2px 6px; border-radius: 3px;
+  font-weight: 600;
+}
+.color-swatch .swatch-info {
+  padding: 10px 12px;
+  background: var(--cf-white);
+}
+.color-swatch .swatch-info .swatch-name {
+  font-size: 13px; font-weight: 600; color: var(--cf-charcoal);
+}
+.color-swatch .swatch-info .swatch-hex {
+  font-size: 12px; color: var(--cf-grey-500);
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+.color-swatch .swatch-info .swatch-usage {
+  font-size: 11px; color: var(--cf-grey-500); margin-top: 4px;
+}
+
+/* === TYPE SPECIMENS === */
+.type-specimen {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--cf-grey-100);
+}
+.type-specimen:last-child { border-bottom: none; }
+.type-specimen .type-meta {
+  display: flex; gap: var(--space-4); align-items: baseline;
+  margin-bottom: var(--space-1);
+}
+.type-specimen .type-meta span {
+  font-size: 11px; color: var(--cf-grey-500);
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+.type-specimen .type-sample {
+  color: var(--cf-charcoal);
+}
+
+/* === SPACING VIZ === */
+.spacing-row {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-2) 0;
+}
+.spacing-block {
+  background: var(--cf-purple-wash);
+  border: 1px solid var(--cf-purple);
+  border-radius: 2px;
+  height: 24px;
+}
+.spacing-label {
+  font-size: 12px; color: var(--cf-grey-600);
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  min-width: 100px;
+}
+.spacing-value {
+  font-size: 12px; color: var(--cf-grey-500);
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+/* === COMPONENT PREVIEWS === */
+.component-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-primary);
+  font-weight: 600; border: none; cursor: pointer;
+  transition: all var(--motion-fast) var(--ease-default);
+  border-radius: var(--radius-md);
+  padding: 12px 24px; font-size: 14px;
+}
+.btn-primary {
+  background: var(--cf-cta); color: var(--cf-white);
+}
+.btn-primary:hover { background: var(--cf-cta-hover); transform: translateY(-1px); }
+.btn-secondary {
+  background: var(--cf-charcoal); color: var(--cf-white);
+}
+.btn-secondary:hover { background: var(--cf-grey-800); }
+.btn-outline {
+  background: transparent; color: var(--cf-purple);
+  border: 1.5px solid var(--cf-purple);
+}
+.btn-outline:hover { background: var(--cf-purple-wash); }
+.btn-text {
+  background: transparent; color: var(--cf-purple);
+  padding: 12px 16px;
+}
+.btn-text:hover { background: var(--cf-purple-wash); }
+.btn-sm { padding: 8px 16px; font-size: 13px; }
+.btn-lg { padding: 16px 32px; font-size: 16px; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+
+/* Cards */
+.product-card-demo {
+  width: 220px; border-radius: var(--radius-md);
+  border: 1px solid var(--cf-grey-200);
+  overflow: hidden; background: var(--cf-white);
+}
+.product-card-demo .card-img {
+  height: 160px; background: var(--cf-grey-100);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--cf-grey-400); font-size: 13px;
+}
+.product-card-demo .card-body { padding: 12px; }
+.product-card-demo .card-price {
+  font-size: 18px; font-weight: 700; color: var(--cf-charcoal);
+}
+.product-card-demo .card-price span {
+  font-size: 12px; font-weight: 400; color: var(--cf-grey-500);
+}
+.product-card-demo .card-title {
+  font-size: 13px; font-weight: 500; color: var(--cf-grey-700);
+  margin-top: 4px;
+}
+.product-card-demo .card-meta {
+  font-size: 11px; color: var(--cf-grey-500); margin-top: 6px;
+  display: flex; gap: 8px;
+}
+.product-card-demo .card-cta {
+  margin-top: 10px; width: 100%;
+  background: var(--cf-cta); color: white;
+  border: none; border-radius: var(--radius-md);
+  padding: 10px; font-family: var(--font-primary);
+  font-weight: 600; font-size: 13px; cursor: pointer;
+}
+
+/* Input */
+.input-demo {
+  display: flex; flex-direction: column; gap: 6px; max-width: 320px;
+}
+.input-demo label {
+  font-size: 13px; font-weight: 600; color: var(--cf-grey-700);
+}
+.input-demo input {
+  padding: 12px 14px; border: 1.5px solid var(--cf-grey-300);
+  border-radius: var(--radius-md); font-family: var(--font-primary);
+  font-size: 14px; color: var(--cf-charcoal);
+  transition: border-color var(--motion-fast) var(--ease-default);
+  outline: none;
+}
+.input-demo input:focus {
+  border-color: var(--cf-purple);
+  box-shadow: 0 0 0 3px rgba(123,97,161,0.12);
+}
+.input-demo input::placeholder { color: var(--cf-grey-400); }
+.input-demo .input-hint {
+  font-size: 12px; color: var(--cf-grey-500);
+}
+
+/* Pills */
+.pill {
+  display: inline-flex; align-items: center; padding: 6px 12px;
+  border-radius: var(--radius-pill); font-size: 12px; font-weight: 500;
+  border: 1px solid transparent;
+}
+.pill-active { background: var(--cf-purple); color: var(--cf-white); }
+.pill-inactive { background: var(--cf-grey-100); color: var(--cf-grey-600); border-color: var(--cf-grey-200); }
+
+/* Badges */
+.badge {
+  display: inline-flex; align-items: center; padding: 3px 8px;
+  border-radius: var(--radius-sm); font-size: 11px; font-weight: 600;
+}
+.badge-success { background: var(--cf-success-bg); color: var(--cf-success); }
+.badge-error { background: var(--cf-error-bg); color: var(--cf-error); }
+.badge-warning { background: var(--cf-warning-bg); color: var(--cf-warning); }
+.badge-info { background: var(--cf-info-bg); color: var(--cf-info); }
+
+/* Toast */
+.toast-demo {
+  padding: 14px 18px; border-radius: var(--radius-md);
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 500; max-width: 400px;
+}
+.toast-success { background: var(--cf-success-bg); color: var(--cf-success); border-left: 3px solid var(--cf-success); }
+.toast-error { background: var(--cf-error-bg); color: var(--cf-error); border-left: 3px solid var(--cf-error); }
+
+/* Tables */
+.ds-table {
+  width: 100%; border-collapse: collapse; font-size: 13px;
+}
+.ds-table th {
+  text-align: left; padding: 10px 14px;
+  background: var(--cf-grey-50); color: var(--cf-grey-600);
+  font-weight: 600; font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.5px; border-bottom: 1px solid var(--cf-grey-200);
+}
+.ds-table td {
+  padding: 10px 14px; border-bottom: 1px solid var(--cf-grey-100);
+  color: var(--cf-grey-700);
+}
+.ds-table code {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px; background: var(--cf-grey-50);
+  padding: 2px 6px; border-radius: 3px;
+}
+
+/* Principles */
+.principle-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-4);
+}
+.principle-card {
+  background: var(--cf-white); border: 1px solid var(--cf-grey-200);
+  border-radius: var(--radius-lg); padding: var(--space-6);
+  border-left: 3px solid var(--cf-purple);
+}
+.principle-card .principle-num {
+  font-size: 11px; font-weight: 700; color: var(--cf-purple);
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+}
+.principle-card h4 {
+  font-size: 16px; font-weight: 700; color: var(--cf-charcoal);
+  margin-bottom: 8px; text-transform: none; letter-spacing: -0.2px;
+}
+.principle-card p { font-size: 13px; color: var(--cf-grey-600); line-height: 1.6; }
+
+/* We Are / We Are Not */
+.voice-table {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  border: 1px solid var(--cf-grey-200); border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.voice-col { }
+.voice-col-header {
+  padding: 14px 20px; font-size: 13px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.voice-col:first-child .voice-col-header {
+  background: var(--cf-success-bg); color: var(--cf-success);
+}
+.voice-col:last-child .voice-col-header {
+  background: var(--cf-error-bg); color: var(--cf-error);
+}
+.voice-item {
+  padding: 12px 20px; border-top: 1px solid var(--cf-grey-100);
+  font-size: 14px;
+}
+.voice-col:first-child .voice-item { color: var(--cf-charcoal); }
+.voice-col:last-child .voice-item { color: var(--cf-grey-600); }
+
+/* Migration */
+.phase-card {
+  background: var(--cf-white); border: 1px solid var(--cf-grey-200);
+  border-radius: var(--radius-lg); padding: var(--space-6);
+  margin-bottom: var(--space-4);
+  position: relative;
+  border-left: 4px solid var(--cf-purple);
+}
+.phase-card.phase-1 { border-left-color: var(--cf-cta); }
+.phase-card.phase-2 { border-left-color: var(--cf-purple); }
+.phase-card.phase-3 { border-left-color: var(--cf-success); }
+.phase-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; margin-bottom: 6px;
+}
+.phase-1 .phase-label { color: var(--cf-cta); }
+.phase-2 .phase-label { color: var(--cf-purple); }
+.phase-3 .phase-label { color: var(--cf-success); }
+
+/* Audit badge */
+.audit-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: var(--radius-pill);
+  font-size: 12px; font-weight: 600;
+}
+.audit-red { background: var(--cf-error-bg); color: var(--cf-error); }
+.audit-yellow { background: var(--cf-warning-bg); color: var(--cf-warning); }
+.audit-green { background: var(--cf-success-bg); color: var(--cf-success); }
+
+/* Comparison */
+.compare-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);
+}
+.compare-card {
+  background: var(--cf-white); border: 1px solid var(--cf-grey-200);
+  border-radius: var(--radius-lg); padding: var(--space-5);
+}
+.compare-card h4 { font-size: 14px; font-weight: 700; margin-bottom: var(--space-3); }
+.compare-old { border-left: 3px solid var(--cf-error); }
+.compare-new { border-left: 3px solid var(--cf-success); }
+
+/* Utility */
+.flex { display: flex; }
+.flex-wrap { flex-wrap: wrap; }
+.gap-2 { gap: var(--space-2); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mono { font-family: 'SF Mono', 'Fira Code', monospace; }
+
+@media (max-width: 900px) {
+  .ds-nav { display: none; }
+  .ds-main { margin-left: 0; padding: var(--space-6); }
+  .color-grid { grid-template-columns: repeat(2, 1fr); }
+  .compare-grid { grid-template-columns: 1fr; }
+  .principle-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="ds-nav">
+  <div class="ds-nav-logo">
+    <h1>cityfurnish</h1>
+    <span>Design System v3.0 — Mar 2026</span>
+  </div>
+  <div class="nav-section">Foundation</div>
+  <a href="#audit">Current State Audit</a>
+  <a href="#principles">Design Principles</a>
+  <a href="#colors">Color System</a>
+  <a href="#typography">Typography</a>
+  <a href="#spacing">Spacing & Grid</a>
+  <a href="#shadows">Shadows & Elevation</a>
+  <div class="nav-section">Components</div>
+  <a href="#buttons">Buttons</a>
+  <a href="#cards">Product Cards</a>
+  <a href="#inputs">Forms & Inputs</a>
+  <a href="#navigation">Navigation</a>
+  <a href="#pills">Pills & Badges</a>
+  <a href="#feedback">Feedback & Toasts</a>
+  <div class="nav-section">Interaction</div>
+  <a href="#motion">Motion & Animation</a>
+  <a href="#loading">Loading States</a>
+  <div class="nav-section">Voice</div>
+  <a href="#brandvoice">Brand Voice</a>
+  <a href="#microcopy">Microcopy Rules</a>
+  <a href="#words">Word List</a>
+  <div class="nav-section">Migration</div>
+  <a href="#roadmap">Strategic Roadmap</a>
+  <a href="#tactical">Tactical Migration</a>
+</nav>
+
+<!-- MAIN -->
+<main class="ds-main">
+
+<!-- ==================== AUDIT ==================== -->
+<section class="ds-section" id="audit">
+  <div class="ds-section-header">
+    <h2>Current State Audit</h2>
+    <p>Full audit of all Figma files reveals a complete absence of design system infrastructure. Both the website and app are built with ad-hoc frames, zero shared components, and no token system.</p>
+  </div>
+
+  <div class="ds-card">
+    <h3>Figma File Health Summary</h3>
+    <table class="ds-table mt-4">
+      <thead>
+        <tr><th>File</th><th>Pages</th><th>Components</th><th>Styles</th><th>Variables</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Website — Latest</strong></td><td>24</td><td>0</td><td>0</td><td>0</td>
+          <td><span class="audit-badge audit-red">No System</span></td>
+        </tr>
+        <tr>
+          <td><strong>App — Latest Oct 2025</strong></td><td>18</td><td>0</td><td>0</td><td>0</td>
+          <td><span class="audit-badge audit-red">No System</span></td>
+        </tr>
+        <tr>
+          <td><strong>Design System FigJam</strong></td><td>1</td><td>—</td><td>—</td><td>—</td>
+          <td><span class="audit-badge audit-yellow">Research Only</span></td>
+        </tr>
+        <tr>
+          <td><strong>Design System File</strong></td><td>—</td><td>—</td><td>—</td><td>—</td>
+          <td><span class="audit-badge audit-yellow">Not Connected</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ds-card">
+    <h3>Key Inconsistencies Found</h3>
+    <div class="compare-grid mt-4">
+      <div class="compare-card compare-old">
+        <h4>App (Current)</h4>
+        <p>Sora font (runs too large, forces 8-10px sizes). Navy #4160A6 for active states. Gold #F5C518 for CTAs. Mixed card radii. No component library.</p>
+      </div>
+      <div class="compare-card compare-old">
+        <h4>Website (Current)</h4>
+        <p>Poppins + Montserrat. Purple #6C5CE7 for brand. Gold #F5C518 for CTAs. Different button styles per page. No shared styles at all.</p>
+      </div>
+    </div>
+    <div class="compare-grid mt-4">
+      <div class="compare-card compare-old">
+        <h4>Typography Mismatch</h4>
+        <p>App uses Sora. Website uses Poppins/Montserrat. Two completely different type systems with no shared scale or hierarchy logic.</p>
+      </div>
+      <div class="compare-card compare-old">
+        <h4>Color Mismatch</h4>
+        <p>Multiple purples used (#6C5CE7, #5E4FA3, unnamed variants). Gold CTAs but yellow on some web pages. Orange badges on app only. No token system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PRINCIPLES ==================== -->
+<section class="ds-section" id="principles">
+  <div class="ds-section-header">
+    <h2>Design Principles</h2>
+    <p>Derived from the founder's brand belief system. Every design decision should trace back to one of these seven principles.</p>
+  </div>
+
+  <div class="principle-grid">
+    <div class="principle-card">
+      <div class="principle-num">Principle 01</div>
+      <h4>Clarity Before Beauty</h4>
+      <p>Good design is first about whether it works — whether it helps users move through the product and drives the right metrics. Visual polish serves clarity, not the other way around.</p>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">Principle 02</div>
+      <h4>Ease Through Structure</h4>
+      <p>Not just at a single screen level, but across the whole system — at flow level, screen level, and component level. Handle real-world rental complexity while feeling clear and intuitive.</p>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">Principle 03</div>
+      <h4>Transparency Is Non-Negotiable</h4>
+      <p>No dark patterns, no misleading pricing, no pressure without clarity. Even if transparency costs short-term conversions, trust matters more in rental.</p>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">Principle 04</div>
+      <h4>The Reliable Friend</h4>
+      <p>Cityfurnish is the capable friend at a housewarming party — practical, trustworthy, not flashy. Warm but measured. Someone whose presence gives confidence things will work out.</p>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">Principle 05</div>
+      <h4>Decision-Driven Hierarchy</h4>
+      <p>Layout follows how users make decisions: image first (understand), price next (evaluate), options then (customize), trust signals (confirm), CTA (act). Never treat all information equally.</p>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">Principle 06</div>
+      <h4>Affordable, Not Cheap</h4>
+      <p>70% budget energy, 30% premium feeling. Modern, tasteful, accessible. Never too premium (lifestyle brand) and never too cheap (discount store). The middle zone is deliberate.</p>
+    </div>
+    <div class="principle-card">
+      <div class="principle-num">Principle 07</div>
+      <h4>Mobile-First, Thumb-Aware</h4>
+      <p>85%+ users are on mobile. Design for thumbs first. 44px minimum touch targets. Every flow must work perfectly on a 390px screen before anything else.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== COLORS ==================== -->
+<section class="ds-section" id="colors">
+  <div class="ds-section-header">
+    <h2>Color System</h2>
+    <p>One strong brand color + generous white space. Purple for identity and trust. Orange for action and momentum. Warmth comes from copy and interaction, not from color temperature.</p>
+  </div>
+
+  <div class="ds-card">
+    <h3>Brand Colors</h3>
+    <p class="mb-4">Purple says "we innovate in furniture rental." Orange says "take action." White space says "we respect your attention."</p>
+    <div class="color-grid">
+      <div class="color-swatch">
+        <div class="swatch-fill" style="background:#7B61A1;"><span class="contrast-badge">6.0:1 AAA</span></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Purple — Brand</div>
+          <div class="swatch-hex">#7B61A1</div>
+          <div class="swatch-usage">Headers, nav active, identity marks, trust elements</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-fill" style="background:#6A5290;"><span class="contrast-badge">7.3:1 AAA</span></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Purple — Hover</div>
+          <div class="swatch-hex">#6A5290</div>
+          <div class="swatch-usage">Hover states on purple elements</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-fill" style="background:#5A4380;"><span class="contrast-badge">8.9:1 AAA</span></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Purple — Dark</div>
+          <div class="swatch-hex">#5A4380</div>
+          <div class="swatch-usage">Pressed states, deep accents</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-fill" style="background:#F3EEFF;"><span class="contrast-badge">1.1:1</span></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Purple — Wash</div>
+          <div class="swatch-hex">#F3EEFF</div>
+          <div class="swatch-usage">Info boxes, highlight backgrounds, selected rows</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-card">
+    <h3>CTA / Action Colors</h3>
+    <p class="mb-4">Orange replaces the old gold. Creates urgency without desperation — combines red's momentum with yellow's optimism.</p>
+    <div class="color-grid">
+      <div class="color-swatch">
+        <div class="swatch-fill" style="background:#FF6B35; color:white; display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;">Rent Now</div>
+        <div class="swatch-info">
+          <div class="swatch-name">CTA Orange</div>
+          <div class="swatch-hex">#FF6B35</div>
+          <div class="swatch-usage">All primary CTAs, action triggers</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-fill" style="background:#E85A28;"><span class="contrast-badge">4.9:1 AA</span></div>
+        <div class="swatch-info">
+          <div class="swatch-name">CTA — Hover</div>
+          <div class="swatch-hex">#E85A28</div>
+          <div class="swatch-usage">Button hover state</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-fill" style="background:#D14E1F;"><span class="contrast-badge">6.2:1 AAA</span></div>
+        <div class="swatch-info">
+          <div class="swatch-name">CTA — Dark</div>
+          <div class="swatch-hex">#D14E1F</div>
+          <div class="swatch-usage">Pressed state, orange text</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-fill" style="background:#FFF0EB;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">CTA — Wash</div>
+          <div class="swatch-hex">#FFF0EB</div>
+          <div class="swatch-usage">Savings highlights, deal tags background</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-card">
+    <h3>Neutrals (Cool-Leaning)</h3>
+    <p class="mb-4">Warmth comes from copy and interaction, not from color. The neutral base stays cool and clean.</p>
+    <div class="color-grid">
+      <div class="color-swatch"><div class="swatch-fill" style="background:#1E1E2E;"><span class="contrast-badge">16.5:1</span></div><div class="swatch-info"><div class="swatch-name">Charcoal</div><div class="swatch-hex">#1E1E2E</div><div class="swatch-usage">Primary text, headers</div></div></div>
+      <div class="color-swatch"><div class="swatch-fill" style="background:#3D3D4E;"><span class="contrast-badge">10.4:1</span></div><div class="swatch-info"><div class="swatch-name">Grey 800</div><div class="swatch-hex">#3D3D4E</div><div class="swatch-usage">Body text, product names</div></div></div>
+      <div class="color-swatch"><div class="swatch-fill" style="background:#6E6E85;"><span class="contrast-badge">5.1:1</span></div><div class="swatch-info"><div class="swatch-name">Grey 600</div><div class="swatch-hex">#6E6E85</div><div class="swatch-usage">Secondary text, labels</div></div></div>
+      <div class="color-swatch"><div class="swatch-fill" style="background:#8A8AA0;"><span class="contrast-badge">3.5:1</span></div><div class="swatch-info"><div class="swatch-name">Grey 500</div><div class="swatch-hex">#8A8AA0</div><div class="swatch-usage">Placeholders, hints</div></div></div>
+      <div class="color-swatch"><div class="swatch-fill" style="background:#C5C5D3;"></div><div class="swatch-info"><div class="swatch-name">Grey 300</div><div class="swatch-hex">#C5C5D3</div><div class="swatch-usage">Borders, dividers</div></div></div>
+      <div class="color-swatch"><div class="swatch-fill" style="background:#DDDDE6;"></div><div class="swatch-info"><div class="swatch-name">Grey 200</div><div class="swatch-hex">#DDDDE6</div><div class="swatch-usage">Card borders, input borders</div></div></div>
+      <div class="color-swatch"><div class="swatch-fill" style="background:#EEEFF3;"></div><div class="swatch-info"><div class="swatch-name">Grey 100</div><div class="swatch-hex">#EEEFF3</div><div class="swatch-usage">Inactive pills, tinted surfaces</div></div></div>
+      <div class="color-swatch"><div class="swatch-fill" style="background:#F5F5F9;"></div><div class="swatch-info"><div class="swatch-name">Grey 50</div><div class="swatch-hex">#F5F5F9</div><div class="swatch-usage">Page background</div></div></div>
+    </div>
+  </div>
+
+  <div class="ds-card">
+    <h3>Semantic Colors</h3>
+    <div class="color-grid mt-4">
+      <div class="color-swatch"><div class="swatch-fill" style="background:#2E7D32;"><span class="contrast-badge">5.4:1 AA</span></div><div class="swatch-info"><div class="swatch-name">Success</div><div class="swatch-hex">#2E7D32</div><div class="swatch-usage">Confirmed, savings, active</div></div></div>
+      <div class="color-swatch"><div class="swatch-fill" style="background:#C62828;"><span class="contrast-badge">5.9:1 AA</span></div><div class="swatch-info"><div class="swatch-name">Error</div><div class="swatch-hex">#C62828</div><div class="swatch-usage">Failed, overdue, invalid</div></div></div>
+      <div class="color-swatch"><div class="swatch-fill" style="background:#F57C00;"><span class="contrast-badge">3.4:1</span></div><div class="swatch-info"><div class="swatch-name">Warning</div><div class="swatch-hex">#F57C00</div><div class="swatch-usage">Missing info, caution</div></div></div>
+      <div class="color-swatch"><div class="swatch-fill" style="background:#1565C0;"><span class="contrast-badge">7.1:1 AAA</span></div><div class="swatch-info"><div class="swatch-name">Info</div><div class="swatch-hex">#1565C0</div><div class="swatch-usage">Help text, feature callouts</div></div></div>
+    </div>
+  </div>
+
+  <div class="ds-card">
+    <h3>Color Ratio Rule</h3>
+    <div style="display:flex;gap:4px;height:40px;border-radius:8px;overflow:hidden;margin-top:12px;">
+      <div style="flex:70;background:var(--cf-white);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--cf-grey-600);">70% White / Grey</div>
+      <div style="flex:25;background:var(--cf-grey-300);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--cf-grey-800);">25% Neutrals</div>
+      <div style="flex:5;background:var(--cf-purple);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:white;">5%</div>
+    </div>
+    <p class="mt-4" style="font-size:13px;color:var(--cf-grey-600);">Accent colors (purple + orange) should occupy no more than 5% of any screen. White space is sacred. The brand speaks through restraint.</p>
+  </div>
+</section>
+
+<!-- ==================== TYPOGRAPHY ==================== -->
+<section class="ds-section" id="typography">
+  <div class="ds-section-header">
+    <h2>Typography</h2>
+    <p>One typeface, one system, across app and web. Figtree replaces both Sora (app) and Poppins/Montserrat (web) — unified, accessible, and modern without being precious.</p>
+  </div>
+
+  <div class="ds-card">
+    <h3>Typeface: Figtree</h3>
+    <p>Free on Google Fonts. Elevated x-height for readability. Variable font for responsive scaling. 85% accessibility grade. Solves Sora's overcrowding problem immediately.</p>
+    <p class="mt-4" style="font-size:13px;"><strong>Why Figtree:</strong> Geometric with friendly curves. Works for the "IndiGo" aesthetic — clean, efficient, trustworthy. Not discount, not premium. Hindi fallback: Noto Sans Devanagari.</p>
+    <pre style="background:var(--cf-grey-50);padding:12px;border-radius:8px;font-size:12px;margin-top:16px;overflow-x:auto;"><code>@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&display=swap');</code></pre>
+  </div>
+
+  <div class="ds-card">
+    <h3>Type Scale</h3>
+    <div class="type-specimen">
+      <div class="type-meta"><span>display-xl · 36px · 800</span></div>
+      <div class="type-sample" style="font-size:36px;font-weight:800;letter-spacing:-1px;">Furnish your home, your way</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><span>display-lg · 28px · 700</span></div>
+      <div class="type-sample" style="font-size:28px;font-weight:700;letter-spacing:-0.5px;">Commitment-free furniture rental</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><span>heading-xl · 22px · 700</span></div>
+      <div class="type-sample" style="font-size:22px;font-weight:700;">Living Room Packages</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><span>heading-lg · 18px · 600</span></div>
+      <div class="type-sample" style="font-size:18px;font-weight:600;">Why rent with Cityfurnish?</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><span>heading-md · 16px · 600</span></div>
+      <div class="type-sample" style="font-size:16px;font-weight:600;">Sheesham Wood 3-Seater Sofa</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><span>body-lg · 16px · 400</span></div>
+      <div class="type-sample" style="font-size:16px;font-weight:400;">Renting furniture should feel as natural as ordering groceries. No stress, no heavy commitment.</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><span>body · 14px · 400</span></div>
+      <div class="type-sample" style="font-size:14px;font-weight:400;">Free delivery within 72 hours. Cancel anytime with flexible terms.</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><span>body-sm · 13px · 400</span></div>
+      <div class="type-sample" style="font-size:13px;font-weight:400;">Includes free installation and relocation support</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><span>caption · 12px · 500</span></div>
+      <div class="type-sample" style="font-size:12px;font-weight:500;color:var(--cf-grey-600);">Available in Bangalore, Delhi NCR, Pune, Mumbai</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta"><span>price · 20px · 700</span></div>
+      <div class="type-sample" style="font-size:20px;font-weight:700;">₹899<span style="font-size:13px;font-weight:400;color:var(--cf-grey-500);">/month</span></div>
+    </div>
+  </div>
+
+  <div class="ds-card">
+    <h3>Typography Rules</h3>
+    <table class="ds-table mt-4">
+      <thead><tr><th>Rule</th><th>Spec</th><th>Rationale</th></tr></thead>
+      <tbody>
+        <tr><td>Minimum font size</td><td><code>12px</code></td><td>Accessibility — never go below 12px on any screen</td></tr>
+        <tr><td>Body line-height</td><td><code>1.5</code></td><td>Readability for content-dense rental information</td></tr>
+        <tr><td>Heading line-height</td><td><code>1.2 – 1.3</code></td><td>Tight but not cramped for display text</td></tr>
+        <tr><td>Max weights per screen</td><td><code>3</code></td><td>Prevents visual clutter — typically 400, 600, 700</td></tr>
+        <tr><td>Letter-spacing (display)</td><td><code>-0.5px to -1px</code></td><td>Tighten large text for visual cohesion</td></tr>
+        <tr><td>Letter-spacing (caption)</td><td><code>-0.2px</code></td><td>Slight tightening for small functional text</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== SPACING ==================== -->
+<section class="ds-section" id="spacing">
+  <div class="ds-section-header">
+    <h2>Spacing & Grid</h2>
+    <p>4px base grid. Breathing room without wasteful whitespace. Medium information density — "crisp and concise without overwhelm."</p>
+  </div>
+
+  <div class="ds-card">
+    <h3>Spacing Scale</h3>
+    <div class="mt-4">
+      <div class="spacing-row"><div class="spacing-label">--space-1</div><div class="spacing-block" style="width:4px;"></div><div class="spacing-value">4px</div></div>
+      <div class="spacing-row"><div class="spacing-label">--space-2</div><div class="spacing-block" style="width:8px;"></div><div class="spacing-value">8px</div></div>
+      <div class="spacing-row"><div class="spacing-label">--space-3</div><div class="spacing-block" style="width:12px;"></div><div class="spacing-value">12px</div></div>
+      <div class="spacing-row"><div class="spacing-label">--space-4</div><div class="spacing-block" style="width:16px;"></div><div class="spacing-value">16px — page side margins (mobile)</div></div>
+      <div class="spacing-row"><div class="spacing-label">--space-5</div><div class="spacing-block" style="width:20px;"></div><div class="spacing-value">20px</div></div>
+      <div class="spacing-row"><div class="spacing-label">--space-6</div><div class="spacing-block" style="width:24px;"></div><div class="spacing-value">24px — card padding, section gaps</div></div>
+      <div class="spacing-row"><div class="spacing-label">--space-8</div><div class="spacing-block" style="width:32px;"></div><div class="spacing-value">32px — major section breaks</div></div>
+      <div class="spacing-row"><div class="spacing-label">--space-10</div><div class="spacing-block" style="width:40px;"></div><div class="spacing-value">40px</div></div>
+      <div class="spacing-row"><div class="spacing-label">--space-12</div><div class="spacing-block" style="width:48px;"></div><div class="spacing-value">48px — page top/bottom padding</div></div>
+      <div class="spacing-row"><div class="spacing-label">--space-16</div><div class="spacing-block" style="width:64px;"></div><div class="spacing-value">64px — hero sections</div></div>
+    </div>
+  </div>
+
+  <div class="ds-card">
+    <h3>Layout Composition Rules</h3>
+    <table class="ds-table mt-4">
+      <thead><tr><th>Element</th><th>Mobile</th><th>Desktop</th></tr></thead>
+      <tbody>
+        <tr><td>Page side margins</td><td><code>16px</code></td><td><code>24–48px</code></td></tr>
+        <tr><td>Card padding</td><td><code>12px vertical, 16px horizontal</code></td><td><code>20–24px all sides</code></td></tr>
+        <tr><td>Card gap (grid)</td><td><code>12px</code></td><td><code>16–24px</code></td></tr>
+        <tr><td>Section vertical gap</td><td><code>32px</code></td><td><code>48–64px</code></td></tr>
+        <tr><td>PLP grid</td><td><code>2 columns</code></td><td><code>3–4 columns</code></td></tr>
+        <tr><td>Content max-width</td><td><code>100%</code></td><td><code>1200px centered</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== SHADOWS ==================== -->
+<section class="ds-section" id="shadows">
+  <div class="ds-section-header">
+    <h2>Shadows & Elevation</h2>
+    <p>Subtle, not heavy. Image-based cards (PLP) skip shadows to let images draw attention. Text-based cards (subscriptions, invoices) may use subtle shadows for structure.</p>
+  </div>
+
+  <div class="ds-card">
+    <div class="flex gap-6 flex-wrap mt-4">
+      <div style="width:140px;height:80px;background:white;border-radius:8px;box-shadow:var(--shadow-xs);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--cf-grey-500);">shadow-xs</div>
+      <div style="width:140px;height:80px;background:white;border-radius:8px;box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--cf-grey-500);">shadow-sm</div>
+      <div style="width:140px;height:80px;background:white;border-radius:8px;box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--cf-grey-500);">shadow-md</div>
+      <div style="width:140px;height:80px;background:white;border-radius:8px;box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--cf-grey-500);">shadow-lg</div>
+      <div style="width:140px;height:80px;background:white;border-radius:8px;box-shadow:var(--shadow-xl);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--cf-grey-500);">shadow-xl</div>
+    </div>
+  </div>
+
+  <div class="ds-card">
+    <h3>Border Radius Scale</h3>
+    <div class="flex gap-6 flex-wrap mt-4">
+      <div style="width:60px;height:60px;background:var(--cf-purple-wash);border:1.5px solid var(--cf-purple);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;">4px</div>
+      <div style="width:60px;height:60px;background:var(--cf-purple-wash);border:1.5px solid var(--cf-purple);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;">8px</div>
+      <div style="width:60px;height:60px;background:var(--cf-purple-wash);border:1.5px solid var(--cf-purple);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:11px;">12px</div>
+      <div style="width:60px;height:60px;background:var(--cf-purple-wash);border:1.5px solid var(--cf-purple);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:11px;">16px</div>
+      <div style="width:100px;height:40px;background:var(--cf-purple-wash);border:1.5px solid var(--cf-purple);border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:11px;">pill</div>
+    </div>
+    <table class="ds-table mt-4">
+      <thead><tr><th>Element</th><th>Radius</th></tr></thead>
+      <tbody>
+        <tr><td>Product cards, subscription cards</td><td><code>8px</code></td></tr>
+        <tr><td>CTA buttons</td><td><code>8px</code></td></tr>
+        <tr><td>Input fields</td><td><code>8px</code></td></tr>
+        <tr><td>Bottom sheets</td><td><code>16px 16px 0 0</code></td></tr>
+        <tr><td>Filter pills, badges</td><td><code>999px (pill)</code></td></tr>
+        <tr><td>Thumbnails</td><td><code>4px</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== BUTTONS ==================== -->
+<section class="ds-section" id="buttons">
+  <div class="ds-section-header">
+    <h2>Buttons</h2>
+    <p>Primary = main action (orange CTA). Secondary = alternate action (charcoal). Outline = de-emphasized (purple). Text = tertiary/supportive.</p>
+  </div>
+
+  <div class="ds-card">
+    <h3>Button Variants</h3>
+    <div class="component-row mt-4">
+      <button class="btn btn-primary">Rent Now</button>
+      <button class="btn btn-secondary">View Details</button>
+      <button class="btn btn-outline">Compare</button>
+      <button class="btn btn-text">Learn More</button>
+    </div>
+    <div class="component-row mt-4">
+      <button class="btn btn-primary btn-sm">Add to Cart</button>
+      <button class="btn btn-primary btn-lg">Start Renting</button>
+      <button class="btn btn-primary" disabled>Out of Stock</button>
+    </div>
+  </div>
+
+  <div class="ds-card">
+    <h3>Button Specs</h3>
+    <table class="ds-table mt-4">
+      <thead><tr><th>Property</th><th>Primary</th><th>Secondary</th><th>Outline</th></tr></thead>
+      <tbody>
+        <tr><td>Background</td><td><code>#FF6B35</code></td><td><code>#1E1E2E</code></td><td><code>transparent</code></td></tr>
+        <tr><td>Text color</td><td><code>#FFFFFF</code></td><td><code>#FFFFFF</code></td><td><code>#7B61A1</code></td></tr>
+        <tr><td>Border</td><td><code>none</code></td><td><code>none</code></td><td><code>1.5px solid #7B61A1</code></td></tr>
+        <tr><td>Border-radius</td><td><code>8px</code></td><td><code>8px</code></td><td><code>8px</code></td></tr>
+        <tr><td>Min height</td><td><code>44px</code></td><td><code>44px</code></td><td><code>44px</code></td></tr>
+        <tr><td>Font</td><td><code>Figtree 600 14px</code></td><td><code>Figtree 600 14px</code></td><td><code>Figtree 600 14px</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== CARDS ==================== -->
+<section class="ds-section" id="cards">
+  <div class="ds-section-header">
+    <h2>Product Cards</h2>
+    <p>Decision-driven hierarchy: Image → Price → Title → Meta → CTA. Price is the hero because it's the primary decision driver in rental.</p>
+  </div>
+
+  <div class="ds-card">
+    <h3>PLP Card (Pre-Order)</h3>
+    <div class="flex gap-6 flex-wrap mt-4">
+      <div class="product-card-demo">
+        <div class="card-img">Product Image</div>
+        <div class="card-body">
+          <div class="card-price">₹899<span>/month</span></div>
+          <div class="card-title">Sheesham Wood 3-Seater Sofa</div>
+          <div class="card-meta"><span>Free delivery</span><span>·</span><span>72 hrs</span></div>
+          <button class="card-cta">Rent Now</button>
+        </div>
+      </div>
+      <div style="max-width:400px;">
+        <h4 style="font-size:14px;font-weight:600;margin-bottom:12px;">Visual Hierarchy Order</h4>
+        <table class="ds-table">
+          <tbody>
+            <tr><td><strong>1. Image</strong></td><td>Understand what you're looking at</td></tr>
+            <tr><td><strong>2. Price</strong></td><td>Primary decision driver — evaluate fit</td></tr>
+            <tr><td><strong>3. Title</strong></td><td>Less weight (collection-led names)</td></tr>
+            <tr><td><strong>4. Meta</strong></td><td>Delivery timeline, availability</td></tr>
+            <tr><td><strong>5. CTA</strong></td><td>Always visible, always orange</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== INPUTS ==================== -->
+<section class="ds-section" id="inputs">
+  <div class="ds-section-header">
+    <h2>Forms & Inputs</h2>
+    <p>Effortless by design. Ask only necessary questions. Clear labels, helpful defaults, and ask only what's relevant — often based on the previous answer.</p>
+  </div>
+
+  <div class="ds-card">
+    <h3>Input States</h3>
+    <div class="flex gap-6 flex-wrap mt-4">
+      <div class="input-demo">
+        <label>Delivery address</label>
+        <input type="text" placeholder="Where should we deliver?">
+        <div class="input-hint">We deliver to 7 cities across India</div>
+      </div>
+      <div class="input-demo">
+        <label>Phone number</label>
+        <input type="tel" value="9876543210" style="border-color:var(--cf-purple);box-shadow:0 0 0 3px rgba(123,97,161,0.12);">
+        <div class="input-hint" style="color:var(--cf-purple);">Looking good</div>
+      </div>
+      <div class="input-demo">
+        <label>Coupon code</label>
+        <input type="text" value="SAVE100" style="border-color:var(--cf-error);">
+        <div class="input-hint" style="color:var(--cf-error);">This code has expired. Try another?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NAVIGATION ==================== -->
+<section class="ds-section" id="navigation">
+  <div class="ds-section-header">
+    <h2>Navigation</h2>
+    <p>Core sections → Tab bar. Secondary/overflow → Hamburger. Filtering within a section → Pill filters.</p>
+  </div>
+
+  <div class="ds-card">
+    <h3>Navigation Hierarchy</h3>
+    <table class="ds-table mt-4">
+      <thead><tr><th>Pattern</th><th>Use Case</th><th>Spec</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bottom Tab Bar</strong></td><td>Primary app navigation (Home, Browse, Cart, Account)</td><td>5 items max, icon + label, 44px touch</td></tr>
+        <tr><td><strong>Hamburger Menu</strong></td><td>Secondary/overflow (Help, About, Settings)</td><td>Slide-in drawer, 280px width</td></tr>
+        <tr><td><strong>Pill Filters</strong></td><td>Filtering within a section (PLP categories)</td><td>Horizontal scroll, active = purple bg</td></tr>
+        <tr><td><strong>Sticky Bottom CTA</strong></td><td>PDP and Cart — always accessible action</td><td>Fixed bottom, shadow-md, 56px height</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== PILLS ==================== -->
+<section class="ds-section" id="pills">
+  <div class="ds-section-header">
+    <h2>Pills & Badges</h2>
+  </div>
+
+  <div class="ds-card">
+    <h3>Filter Pills</h3>
+    <div class="flex gap-2 flex-wrap mt-4">
+      <span class="pill pill-active">All Items</span>
+      <span class="pill pill-inactive">Living Room</span>
+      <span class="pill pill-inactive">Bedroom</span>
+      <span class="pill pill-inactive">Kitchen</span>
+      <span class="pill pill-inactive">Appliances</span>
+    </div>
+  </div>
+
+  <div class="ds-card">
+    <h3>Status Badges</h3>
+    <div class="flex gap-2 flex-wrap mt-4">
+      <span class="badge badge-success">Active</span>
+      <span class="badge badge-error">Overdue</span>
+      <span class="badge badge-warning">Renewal Due</span>
+      <span class="badge badge-info">Processing</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FEEDBACK ==================== -->
+<section class="ds-section" id="feedback">
+  <div class="ds-section-header">
+    <h2>Feedback & Toasts</h2>
+    <p>Help users recognize, diagnose, and recover from errors. Solution-oriented, not problem-focused.</p>
+  </div>
+
+  <div class="ds-card">
+    <div class="flex gap-4" style="flex-direction:column;">
+      <div class="toast-demo toast-success">Added! Great choice. Your cart is looking good.</div>
+      <div class="toast-demo toast-error">Something went sideways. Try again?</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MOTION ==================== -->
+<section class="ds-section" id="motion">
+  <div class="ds-section-header">
+    <h2>Motion & Animation</h2>
+    <p>Animation serves communication, not decoration. Delightful interactions help the task. Annoying ones interrupt it.</p>
+  </div>
+
+  <div class="ds-card">
+    <h3>Motion Tokens</h3>
+    <table class="ds-table mt-4">
+      <thead><tr><th>Token</th><th>Duration</th><th>Easing</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td><code>--motion-instant</code></td><td>100ms</td><td>ease-out</td><td>Tap scale, toggles, checkboxes</td></tr>
+        <tr><td><code>--motion-fast</code></td><td>200ms</td><td>ease-in-out</td><td>Hover states, tab switches, tooltips</td></tr>
+        <tr><td><code>--motion-normal</code></td><td>300ms</td><td>ease-in-out</td><td>Cards, modals, bottom sheets</td></tr>
+        <tr><td><code>--motion-slow</code></td><td>500ms</td><td>cubic-bezier(0.4,0,0.2,1)</td><td>Page transitions, success animations</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ds-card">
+    <h3>Interaction Patterns</h3>
+    <table class="ds-table mt-4">
+      <thead><tr><th>Interaction</th><th>Spec</th><th>When to celebrate vs. get out of the way</th></tr></thead>
+      <tbody>
+        <tr><td>Card tap</td><td>scale(0.97), 100ms</td><td>Get out of the way — routine browsing</td></tr>
+        <tr><td>Add to cart</td><td>Text changes to "Added!" green, 1.5s</td><td>Subtle delight — confirms action</td></tr>
+        <tr><td>Order confirmed</td><td>Success animation, 500ms</td><td>Celebrate — meaningful milestone</td></tr>
+        <tr><td>Loading content</td><td>Skeleton shimmer</td><td>Get out of the way — reduce uncertainty</td></tr>
+        <tr><td>Offer/deal tag</td><td>Shimmer highlight</td><td>Draw attention — promotional</td></tr>
+      </tbody>
+    </table>
+    <p class="mt-4" style="font-size:13px;color:var(--cf-grey-600);">Always respect <code>prefers-reduced-motion</code>. Skip it for routine tasks where speed matters more than delight.</p>
+  </div>
+</section>
+
+<!-- ==================== LOADING ==================== -->
+<section class="ds-section" id="loading">
+  <div class="ds-section-header">
+    <h2>Loading States</h2>
+    <p>Good loading states reduce uncertainty. Bad ones just remind users they're waiting.</p>
+  </div>
+
+  <div class="ds-card">
+    <table class="ds-table">
+      <thead><tr><th>Pattern</th><th>When</th><th>Reference</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Skeleton screens</strong></td><td>Content about to load (PLP, PDP)</td><td>Show shape of incoming content</td></tr>
+        <tr><td><strong>Spinners</strong></td><td>Buffering/processing (payment, KYC)</td><td>Keep user in the loop during operations</td></tr>
+        <tr><td><strong>Shimmer</strong></td><td>Highlight offers, discounts, deal tags</td><td>Attention-drawing on promotional elements</td></tr>
+        <tr><td><strong>Progress steps</strong></td><td>Post-order tracking (KYC → QC → Dispatch)</td><td>Like Swiggy/Zomato order tracking</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== BRAND VOICE ==================== -->
+<section class="ds-section" id="brandvoice">
+  <div class="ds-section-header">
+    <h2>Brand Voice</h2>
+    <p>"The capable friend you call when you're stuck." Calm, accountable, clear. Trustworthy not promotional. Reassuring not passive. Efficient not cold.</p>
+  </div>
+
+  <div class="ds-card">
+    <h3>We Are / We Are Not</h3>
+    <div class="voice-table mt-4">
+      <div class="voice-col">
+        <div class="voice-col-header">We Are</div>
+        <div class="voice-item"><strong>Practical</strong> — solve real problems simply</div>
+        <div class="voice-item"><strong>Trustworthy</strong> — transparent about pricing, timelines, conditions</div>
+        <div class="voice-item"><strong>Clear</strong> — self-explanatory interfaces, no jargon</div>
+        <div class="voice-item"><strong>Warm</strong> — friendly and approachable, especially in doubt/error moments</div>
+        <div class="voice-item"><strong>Confident</strong> — we know what we're doing, so you don't have to worry</div>
+        <div class="voice-item"><strong>Modern</strong> — clean, tasteful, digitally native</div>
+        <div class="voice-item"><strong>Value-driven</strong> — smart choices, not cheap ones</div>
+      </div>
+      <div class="voice-col">
+        <div class="voice-col-header">We Are Not</div>
+        <div class="voice-item"><strong>Salesy</strong> — no fake urgency, countdown timers, or pressure</div>
+        <div class="voice-item"><strong>Premium/Luxury</strong> — we're accessible, not aspirational</div>
+        <div class="voice-item"><strong>Cheap</strong> — affordable ≠ low quality</div>
+        <div class="voice-item"><strong>Playful</strong> — warm but measured, not cute or punny</div>
+        <div class="voice-item"><strong>Corporate</strong> — no "sorry for the inconvenience" or robotic language</div>
+        <div class="voice-item"><strong>Lifestyle-led</strong> — practical need, not interior design fantasy</div>
+        <div class="voice-item"><strong>Manipulative</strong> — no guilt-led prompts, no dark patterns</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-card">
+    <h3>Tone-by-Context Matrix</h3>
+    <table class="ds-table mt-4">
+      <thead><tr><th>Context</th><th>Formality</th><th>Energy</th><th>Warmth</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Discovery / Browsing</td><td>Low</td><td>Medium</td><td>Medium</td><td>"Looking for bedroom furniture? Start here."</td></tr>
+        <tr><td>Checkout / Payment</td><td>Medium</td><td>Low</td><td>High</td><td>"Almost there. Here's your order summary."</td></tr>
+        <tr><td>Error / Failure</td><td>Medium</td><td>Low</td><td>High</td><td>"Something went sideways. Try again?"</td></tr>
+        <tr><td>Delivery Delay</td><td>Medium</td><td>Low</td><td>High</td><td>"Your delivery is delayed by a day. We'll be there tomorrow."</td></tr>
+        <tr><td>Success / Confirmation</td><td>Low</td><td>High</td><td>High</td><td>"All set! Your furniture is on its way."</td></tr>
+        <tr><td>KYC / Verification</td><td>Medium</td><td>Low</td><td>Medium</td><td>"Quick verification — takes 2 minutes."</td></tr>
+        <tr><td>Post-order Waiting</td><td>Medium</td><td>Medium</td><td>High</td><td>"We're preparing your order. KYC verified → Quality check next."</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== MICROCOPY ==================== -->
+<section class="ds-section" id="microcopy">
+  <div class="ds-section-header">
+    <h2>Microcopy Rules</h2>
+    <p>Bad news framework: what happened → reason if credible → what happens now. Always resolution-based.</p>
+  </div>
+
+  <div class="ds-card">
+    <h3>Standard Microcopy</h3>
+    <table class="ds-table mt-4">
+      <thead><tr><th>Moment</th><th>Copy</th></tr></thead>
+      <tbody>
+        <tr><td>KYC prompt</td><td>"Quick verification — takes 2 minutes"</td></tr>
+        <tr><td>Generic error</td><td>"Something went sideways. Try again?"</td></tr>
+        <tr><td>Loading</td><td>"Finding the best for you..."</td></tr>
+        <tr><td>Empty cart</td><td>"Your cart is feeling empty. Let's fix that."</td></tr>
+        <tr><td>Add to cart success</td><td>"Added! Great choice."</td></tr>
+        <tr><td>Out of stock</td><td>"Currently unavailable — back soon!"</td></tr>
+        <tr><td>Free delivery</td><td>"Free delivery in 72 hours"</td></tr>
+        <tr><td>Savings callout</td><td>"You're saving ₹[amount] vs. buying."</td></tr>
+        <tr><td>Empty state (orders)</td><td>"No orders yet. Let's change that."</td></tr>
+        <tr><td>Empty state (wishlist)</td><td>"Nothing saved yet. Browse and save what you like."</td></tr>
+        <tr><td>Payment success</td><td>"All set! Your furniture is on its way."</td></tr>
+        <tr><td>Delivery delay</td><td>"Your delivery is delayed by [X]. We'll be there [date]."</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== WORDS ==================== -->
+<section class="ds-section" id="words">
+  <div class="ds-section-header">
+    <h2>Word List</h2>
+  </div>
+
+  <div class="ds-card">
+    <div class="compare-grid">
+      <div class="compare-card compare-new">
+        <h4 style="color:var(--cf-success);">Preferred Words</h4>
+        <p>rent, flexible, commitment-free, smart, save, protect, curate, hassle-free, on time, professional, brand new, sturdy, quality</p>
+      </div>
+      <div class="compare-card compare-old">
+        <h4 style="color:var(--cf-error);">Banned Words</h4>
+        <p>cheap, budget, EMI, contract, second-hand, basic, refurbished, robotic language, "sorry for the inconvenience", "our dedicated team", "ASAP", "shortly", "soon"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ROADMAP ==================== -->
+<section class="ds-section" id="roadmap">
+  <div class="ds-section-header">
+    <h2>Strategic Migration Roadmap</h2>
+    <p>Three-phase plan to migrate from the current ad-hoc state to a fully tokenized, component-based design system across both app and web.</p>
+  </div>
+
+  <div class="phase-card phase-1">
+    <div class="phase-label">Phase 1 — Foundation (Weeks 1–4)</div>
+    <h3 style="font-size:18px;font-weight:700;margin-bottom:12px;">Tokens + Typography + Color</h3>
+    <p style="font-size:14px;color:var(--cf-grey-600);margin-bottom:16px;">Build the foundation before touching any screens. Everything else depends on this.</p>
+    <table class="ds-table">
+      <tbody>
+        <tr><td><strong>1.1</strong></td><td>Set up Figma variables for all color tokens (brand, CTA, neutrals, semantic)</td></tr>
+        <tr><td><strong>1.2</strong></td><td>Define Figtree type styles in Figma (all 10 scale levels)</td></tr>
+        <tr><td><strong>1.3</strong></td><td>Create spacing variables (4px grid, all --space tokens)</td></tr>
+        <tr><td><strong>1.4</strong></td><td>Define shadow and radius tokens as Figma effects/variables</td></tr>
+        <tr><td><strong>1.5</strong></td><td>Build a token reference page in the Design System File</td></tr>
+        <tr><td><strong>1.6</strong></td><td>Export CSS variables file for development handoff</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="phase-card phase-2">
+    <div class="phase-label">Phase 2 — Components (Weeks 5–10)</div>
+    <h3 style="font-size:18px;font-weight:700;margin-bottom:12px;">Build Shared Component Library</h3>
+    <p style="font-size:14px;color:var(--cf-grey-600);margin-bottom:16px;">Create reusable components that reference Phase 1 tokens. Prioritize by frequency of use.</p>
+    <table class="ds-table">
+      <tbody>
+        <tr><td><strong>2.1</strong></td><td>Buttons (primary, secondary, outline, text — all sizes + states)</td></tr>
+        <tr><td><strong>2.2</strong></td><td>Product card (PLP variant, PDP variant, subscription card)</td></tr>
+        <tr><td><strong>2.3</strong></td><td>Input fields (text, phone, dropdown, date — all states)</td></tr>
+        <tr><td><strong>2.4</strong></td><td>Navigation (tab bar, header, pill filters)</td></tr>
+        <tr><td><strong>2.5</strong></td><td>Feedback (toasts, inline errors, success states, badges)</td></tr>
+        <tr><td><strong>2.6</strong></td><td>Overlays (bottom sheet, modal, overlay)</td></tr>
+        <tr><td><strong>2.7</strong></td><td>Loading states (skeleton, spinner, shimmer)</td></tr>
+        <tr><td><strong>2.8</strong></td><td>Empty states (orders, wishlist, cart, search results)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="phase-card phase-3">
+    <div class="phase-label">Phase 3 — Migration (Weeks 11–18)</div>
+    <h3 style="font-size:18px;font-weight:700;margin-bottom:12px;">Redesign Screens Using New System</h3>
+    <p style="font-size:14px;color:var(--cf-grey-600);margin-bottom:16px;">Replace ad-hoc screens with component-based designs. Prioritize by user traffic and conversion impact.</p>
+    <table class="ds-table">
+      <tbody>
+        <tr><td><strong>3.1</strong></td><td><strong>Home + PLP</strong> — Highest traffic, first impression. New color, type, cards.</td></tr>
+        <tr><td><strong>3.2</strong></td><td><strong>PDP</strong> — Decision screen. New hierarchy, pricing display, trust badges.</td></tr>
+        <tr><td><strong>3.3</strong></td><td><strong>Cart + Checkout</strong> — Conversion-critical. Transparent pricing, new CTA colors.</td></tr>
+        <tr><td><strong>3.4</strong></td><td><strong>Post-order</strong> — Order tracking, subscriptions. New list layouts, status badges.</td></tr>
+        <tr><td><strong>3.5</strong></td><td><strong>Account + Profile</strong> — Lower priority but completes the system.</td></tr>
+        <tr><td><strong>3.6</strong></td><td><strong>Website</strong> — Align web to same system after app is complete.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== TACTICAL ==================== -->
+<section class="ds-section" id="tactical">
+  <div class="ds-section-header">
+    <h2>Tactical Migration Map</h2>
+    <p>Screen-by-screen mapping of what changes from the old system to the new one.</p>
+  </div>
+
+  <div class="ds-card">
+    <h3>App — Screen Migration</h3>
+    <table class="ds-table mt-4">
+      <thead><tr><th>Screen</th><th>Current State</th><th>New System Changes</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Home</strong></td>
+          <td>Sora font, mixed purple shades, gold CTAs, no token system</td>
+          <td>Figtree, #7B61A1 purple, #FF6B35 orange CTAs, skeleton loaders, new card components</td>
+          <td><span class="badge badge-error">P0</span></td>
+        </tr>
+        <tr>
+          <td><strong>PLP (Category)</strong></td>
+          <td>Card-based layout, inconsistent card sizing, mixed button styles</td>
+          <td>Standardized product card component, pill filters with purple active state, 2-col mobile grid</td>
+          <td><span class="badge badge-error">P0</span></td>
+        </tr>
+        <tr>
+          <td><strong>PDP</strong></td>
+          <td>Hero image + price + tenure + add-ons all mixed, Sora at forced small sizes</td>
+          <td>Decision hierarchy (image→price→tenure→trust→CTA→add-ons), Figtree body 14px, sticky bottom CTA</td>
+          <td><span class="badge badge-error">P0</span></td>
+        </tr>
+        <tr>
+          <td><strong>Cart</strong></td>
+          <td>New cart redesign in progress (separate Figma file), gold CTAs</td>
+          <td>Transparent pricing display, orange CTA, savings callout, clear condition communication</td>
+          <td><span class="badge badge-error">P0</span></td>
+        </tr>
+        <tr>
+          <td><strong>Checkout + KYC</strong></td>
+          <td>Multi-step flow, mixed form styles, gold buttons</td>
+          <td>Progressive multi-step with inline editability (UC pattern), new form components, progress steps</td>
+          <td><span class="badge badge-warning">P1</span></td>
+        </tr>
+        <tr>
+          <td><strong>My Subscriptions</strong></td>
+          <td>List layout with subscription cards (V2), navy active tabs</td>
+          <td>Purple active tabs, new subscription card with updated status badges, order tracking steps</td>
+          <td><span class="badge badge-warning">P1</span></td>
+        </tr>
+        <tr>
+          <td><strong>Post-order Tracking</strong></td>
+          <td>Minimal — "72-hour wait with very little visibility"</td>
+          <td>Step-based tracker: KYC verified → Quality check → Dispatch → Delivered (Swiggy/Zomato pattern)</td>
+          <td><span class="badge badge-warning">P1</span></td>
+        </tr>
+        <tr>
+          <td><strong>Search</strong></td>
+          <td>Separate search flow improvement page</td>
+          <td>New input component, skeleton results, recent/suggested with pill filters</td>
+          <td><span class="badge badge-info">P2</span></td>
+        </tr>
+        <tr>
+          <td><strong>Profile / Account</strong></td>
+          <td>Basic list layout</td>
+          <td>Updated with new typography, spacing, and consistent list components</td>
+          <td><span class="badge badge-info">P2</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ds-card">
+    <h3>Website — Screen Migration</h3>
+    <table class="ds-table mt-4">
+      <thead><tr><th>Screen</th><th>Current State</th><th>New System Changes</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Landing Page</strong></td>
+          <td>Poppins/Montserrat, gold CTAs, purple headers, no shared styles</td>
+          <td>Figtree unified, orange CTAs, purple identity, max-width 1200px, new hero section</td>
+          <td><span class="badge badge-error">P0</span></td>
+        </tr>
+        <tr>
+          <td><strong>PLP Web</strong></td>
+          <td>3-4 column grid, mixed card styles per page</td>
+          <td>Standardized product card (same component as app), responsive grid (2→3→4 col)</td>
+          <td><span class="badge badge-error">P0</span></td>
+        </tr>
+        <tr>
+          <td><strong>PDP Web</strong></td>
+          <td>"analysis product detail" page exists — multiple versions</td>
+          <td>Unified PDP with same hierarchy as app, desktop-optimized layout (image left, details right)</td>
+          <td><span class="badge badge-warning">P1</span></td>
+        </tr>
+        <tr>
+          <td><strong>Cart Web</strong></td>
+          <td>"New Cart" page in progress</td>
+          <td>Align with app cart design, same pricing transparency rules</td>
+          <td><span class="badge badge-warning">P1</span></td>
+        </tr>
+        <tr>
+          <td><strong>CF for Business</strong></td>
+          <td>Separate page, different styling</td>
+          <td>Align to same system, different content but same components</td>
+          <td><span class="badge badge-info">P2</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ds-card">
+    <h3>What Changes Everywhere (Global)</h3>
+    <div class="compare-grid mt-4">
+      <div class="compare-card compare-old">
+        <h4>Old System</h4>
+        <p><strong>Font:</strong> Sora (app) + Poppins/Montserrat (web)<br>
+        <strong>Brand color:</strong> #6C5CE7 purple (inconsistent shades)<br>
+        <strong>CTA:</strong> Gold #F5C518<br>
+        <strong>Active state:</strong> Navy #4160A6 (app)<br>
+        <strong>Components:</strong> 0 shared, all ad-hoc<br>
+        <strong>Variables:</strong> 0 in Figma<br>
+        <strong>Radius:</strong> Mixed (4px, 8px, 22px, pill)</p>
+      </div>
+      <div class="compare-card compare-new">
+        <h4>New System (v3.0)</h4>
+        <p><strong>Font:</strong> Figtree (unified app + web)<br>
+        <strong>Brand color:</strong> #7B61A1 purple (single source of truth)<br>
+        <strong>CTA:</strong> Orange #FF6B35<br>
+        <strong>Active state:</strong> Purple #7B61A1 (unified)<br>
+        <strong>Components:</strong> Full library with variants + states<br>
+        <strong>Variables:</strong> 60+ tokens in Figma<br>
+        <strong>Radius:</strong> 4px / 8px / 12px / 16px / pill scale</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<section style="padding:var(--space-12) 0;text-align:center;color:var(--cf-grey-500);font-size:13px;">
+  <p>Cityfurnish Design System v3.0 — March 2026</p>
+  <p style="margin-top:4px;">Built from: Founder Brand Design System Interview · Brand Voice Comparison Analysis · Figma Audit (Website + App + Design System Files)</p>
+  <p style="margin-top:4px;color:var(--cf-grey-400);">Commitment-free furniture rental</p>
+</section>
+
+</main>
+
+<script>
+// Smooth scroll navigation
+document.querySelectorAll('.ds-nav a').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelectorAll('.ds-nav a').forEach(a => a.classList.remove('active'));
+      link.classList.add('active');
+    }
+  });
+});
+
+// Active nav on scroll
+const sections = document.querySelectorAll('.ds-section');
+const navLinks = document.querySelectorAll('.ds-nav a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const top = section.offsetTop - 100;
+    if (window.scrollY >= top) current = section.getAttribute('id');
+  });
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
